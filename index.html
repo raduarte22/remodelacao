@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Remodelação">
+<meta name="theme-color" content="#070b16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Remodelação</title>
+<style>
+:root{--bg:#070b16;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--txt:#e8edff;--mut:#8b97b8;--cy:#22d3ee;--vi:#a78bfa;--gr:#34d399;--rd:#fb7185}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.4 -apple-system,system-ui,"SF Pro Text",sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(circle at 0% 0%,rgba(34,211,238,.16),transparent 40%),radial-gradient(circle at 100% 0%,rgba(167,139,250,.18),transparent 45%),var(--bg);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.hidden{display:none!important}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 16px 12px;background:rgba(7,11,22,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cy)}
+.grow{flex:1;min-width:0}
+.wrap{max-width:620px;margin:0 auto;padding:16px}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px -20px rgba(0,0,0,.6)}
+.mut{color:var(--mut);font-size:13px}
+.sm{font-size:12px}
+.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.big{font-size:32px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0}
+.kvs{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.rowb{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ibtn{width:40px;height:40px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
+.ghost-i{border:0;background:none;color:var(--mut);padding:6px;cursor:pointer;border-radius:10px;flex:none}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(167,139,250,.16))}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-weight:700;font-size:16px;background:linear-gradient(135deg,var(--cy),var(--vi));color:#06111f;margin-top:12px;cursor:pointer;text-align:center}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line)}
+.btn.danger{background:rgba(251,113,133,.12);color:var(--rd);border:1px solid rgba(251,113,133,.35)}
+.btn-s{border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.1);color:var(--cy);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:flex;gap:6px;padding:5px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:14px}
+.seg button{flex:1;border:0;border-radius:11px;padding:10px 4px;background:none;color:var(--mut);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(167,139,250,.25));color:var(--txt);box-shadow:inset 0 0 0 1px rgba(34,211,238,.45)}
+.tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:24px;background:rgba(13,21,48,.85);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:596px;margin:0 auto;z-index:6}
+.tabbar button{border:0;background:none;color:var(--mut);font:inherit;font-size:12px;padding:8px 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tabbar button.on{color:var(--cy);background:rgba(34,211,238,.1)}
+.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:20px 4px 8px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.dist{display:flex;height:34px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
+.dist div{display:flex;align-items:center;justify-content:center;font-size:11px;color:#06111f;font-weight:700;overflow:hidden;white-space:nowrap;min-width:0}
+.dl{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dl:last-child{border-bottom:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+details.blk{padding:0 14px}
+details.blk summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 0}
+details.blk summary::-webkit-details-marker{display:none}
+details.blk[open] summary{border-bottom:1px solid var(--line)}
+.acts{display:flex;justify-content:flex-end;padding:10px 0 2px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.it:last-child{border-bottom:0}
+.it input[type=checkbox]{width:20px;height:20px;accent-color:#22d3ee;flex:none;margin:0;min-height:0;padding:0}
+.itn{font-size:14px;font-weight:600}
+.it:not(.on) .itn{color:var(--mut)}
+.qty{width:78px;min-height:36px;padding:6px 8px;font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);outline:none}
+.qty:disabled{opacity:.35}
+.unit{font-size:12px;color:var(--mut);width:20px}
+.it-c{width:92px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;font-weight:600}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.cbar{padding:7px 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left;color:var(--mut)}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td.hl{color:var(--cy);font-weight:700}
+.vazio{text-align:center;color:var(--mut);padding:22px 12px;border:1px dashed var(--line);border-radius:18px;margin-bottom:12px}
+.pcard{display:block;width:100%;text-align:left;font:inherit;color:var(--txt);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.pnome{font-size:20px;font-weight:700;margin-top:2px}
+.pval{font-size:24px;font-weight:700;margin-top:10px;font-variant-numeric:tabular-nums}
+.disc{font-size:12px;color:var(--mut);margin:14px 4px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);outline:none;-webkit-appearance:none;appearance:none}
+select option{background:#0d1530;color:var(--txt)}
+input:focus,select:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheetwrap{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:#0d1530;border:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:120px;background:#1d2a4f;border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-size:14px;z-index:30;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheetWrap" class="sheetwrap hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="toast hidden"></div>
+<input type="file" id="f-imp-file" accept="application/json" class="hidden">
+
+<script>
+/* ============ Dados base ============ */
+const KEY = 'remodelacao.v1';
+
+const TIPOS = {
+  sala:{n:'Sala', c:'#22d3ee'}, cozinha:{n:'Cozinha', c:'#fbbf24'}, quarto:{n:'Quarto', c:'#a78bfa'},
+  banho:{n:'Casa de banho', c:'#34d399'}, corredor:{n:'Corredor / hall', c:'#94a3b8'},
+  garagem:{n:'Garagem', c:'#fb7185'}, arrumacao:{n:'Arrumação / despensa', c:'#f0abfc'}, outro:{n:'Outra divisão', c:'#64748b'}
+};
+
+const CATS = [
+  ['demo','Demolições e entulho'], ['est','Paredes, tetos e impermeabilização'], ['pav','Pavimentos'],
+  ['rev','Revestimentos'], ['pint','Pintura'], ['canal','Canalizações'], ['elec','Eletricidade'],
+  ['sanit','Louças e torneiras'], ['cozinha','Cozinha'], ['carp','Portas, janelas e armários'],
+  ['tel','Telhado e cobertura'], ['clima','Climatização e ventilação'], ['gar','Garagem'],
+  ['ext','Exterior'], ['proj','Projeto, licenças e acabamentos']
+];
+const CATN = Object.fromEntries(CATS);
+
+/* Preços indicativos em euros, sem IVA, com mão de obra e materiais.
+   m2 = por metro quadrado; un = por unidade. min = económico, mid = médio, max = premium. */
+const IT = [];
+function I(id, nome, cat, esc, unit, base, fator, tipos, min, mid, max){
+  IT.push({id, nome, cat, esc, unit, base: base||null, fator: fator||1, tipos, min, mid, max});
+}
+// Por divisão (área da divisão ou unidade)
+I('demo_div','Demolição de revestimentos e remoção de entulho','demo','div','m2',null,1,'*',20,30,45);
+I('imperm','Impermeabilização (membrana ou betume)','est','div','m2',null,1,['banho','arrumacao','garagem','cozinha'],20,28,38);
+I('parede','Paredes em pladur ou reboco (reparação e acabamento)','est','div','m2',null,2.5,['quarto','sala','corredor','cozinha','banho','arrumacao','outro'],35,50,75);
+I('isol','Isolamento térmico e acústico de paredes','est','div','m2',null,2.5,['quarto','sala','corredor','outro'],25,35,50);
+I('teto','Teto falso em pladur com iluminação embutida','est','div','m2',null,1,['quarto','sala','corredor','cozinha','banho','outro'],30,45,70);
+I('pav_cer','Pavimento cerâmico ou grés porcelânico','pav','div','m2',null,1,['banho','cozinha','sala','corredor','arrumacao','quarto','outro'],35,50,80);
+I('pav_fl','Pavimento flutuante ou vinílico','pav','div','m2',null,1,['quarto','sala','corredor','outro'],25,35,55);
+I('pav_res','Pavimento em resina ou betonilha afagada','pav','div','m2',null,1,['garagem','arrumacao'],35,55,80);
+I('azul','Azulejos (paredes da casa de banho ou cozinha)','rev','div','m2',null,2.2,['banho','cozinha'],40,65,110);
+I('pint','Pintura de paredes e tetos','pint','div','m2',null,2.8,'*',8,12,18);
+I('loica','Kit sanitário (sanita, lavatório e bidé)','sanit','div','un',null,1,['banho'],500,900,1800);
+I('base_duche','Base de duche ou banheira com resguardo','sanit','div','un',null,1,['banho'],350,900,2200);
+I('movel_lav','Móvel de lavatório com espelho','sanit','div','un',null,1,['banho'],200,450,1000);
+I('torn','Torneiras e acessórios','sanit','div','un',null,1,['banho','cozinha'],120,250,500);
+I('extr','Extração e ventilação mecânica','clima','div','un',null,1,['banho','cozinha','arrumacao'],120,250,450);
+I('mov_coz','Módulos de cozinha (armários, gavetas e bases)','cozinha','div','un',null,1,['cozinha'],2500,5500,12000);
+I('bancada','Bancada (quartzo, granito ou laminado)','cozinha','div','un',null,1,['cozinha'],300,900,2200);
+I('lavaloica','Lava-loiça (inox ou compósito)','cozinha','div','un',null,1,['cozinha'],120,250,500);
+I('placa','Placa e forno encastrados','cozinha','div','un',null,1,['cozinha'],800,1500,3200);
+I('porta','Porta interior (com aro e ferragens)','carp','div','un',null,1,['quarto','sala','corredor','banho','cozinha','arrumacao','outro'],250,400,700);
+I('janela','Janela de PVC ou alumínio com vidro duplo','carp','div','un',null,1,['quarto','sala','cozinha','outro'],350,550,950);
+I('roupeiro','Roupeiro embutido à medida','carp','div','un',null,1,['quarto'],600,1500,3000);
+I('portao','Portão automático de garagem (motor e chapa)','gar','div','un',null,1,['garagem'],900,1800,3500);
+I('wallbox','Ponto de carregamento para veículo elétrico (wallbox)','gar','div','un',null,1,['garagem'],600,1000,1800);
+// Gerais da casa (escopo casa)
+I('canal','Canalizações de água e esgotos (PPR ou multicamada)','canal','casa','m2','total',1,'*',50,75,110);
+I('elec','Instalação elétrica completa (quadro, circuitos, tomadas e iluminação)','elec','casa','m2','total',1,'*',70,100,140);
+I('elec_cert','Certificação e inspeção da instalação elétrica','elec','casa','un',null,1,'*',150,250,400);
+I('tel_rep','Reparação de telhado (telhas, rufos e caleiras)','tel','casa','m2','cob',1,'*',30,55,90);
+I('tel_ren','Renovação completa de cobertura (estrutura, telha e isolamento)','tel','casa','m2','cob',1,'*',110,160,230);
+I('tel_iso','Isolamento térmico sob telha','tel','casa','m2','cob',1,'*',25,40,60);
+I('claraboia','Claraboia ou janela de telhado','tel','casa','un',null,1,'*',700,1200,2200);
+I('bomba','Bomba de calor (aquecimento e água quente)','clima','casa','un',null,1,'*',2500,4000,6500);
+I('ac','Ar condicionado split (por unidade interior)','clima','casa','un',null,1,'*',800,1200,2000);
+I('acs','Termoacumulador (água quente)','clima','casa','un',null,1,'*',300,600,1100);
+I('fach','Reparação e pintura de fachada','ext','casa','m2','total',1,'*',15,25,45);
+I('proj','Projeto de arquitetura e especialidades','proj','casa','un',null,1,'*',1500,3000,6000);
+I('lic','Licenças, taxas municipais e vistorias','proj','casa','un',null,1,'*',500,1500,4000);
+I('cont','Contentor de entulho e transporte','demo','casa','un',null,1,'*',200,350,600);
+I('limp','Limpeza final da obra','proj','casa','m2','total',1,'*',1.5,3,5);
+
+const ITEM = Object.fromEntries(IT.map(i => [i.id, i]));
+const aplicaveis = t => IT.filter(i => i.esc === 'div' && (i.tipos === '*' || i.tipos.includes(t)));
+const gerais = () => IT.filter(i => i.esc === 'casa');
+
+/* Sugestões de itens por tipo de divisão e para a obra geral */
+const SUG = {
+  banho:['imperm','demo_div','azul','pav_cer','pint','extr','loica','base_duche','movel_lav','torn','porta'],
+  cozinha:['demo_div','pav_cer','pint','mov_coz','bancada','lavaloica','placa','extr','torn','azul','janela'],
+  quarto:['parede','pav_fl','pint','porta','janela','roupeiro'],
+  sala:['parede','pav_fl','pint','porta','janela'],
+  corredor:['parede','pav_fl','pint','porta'],
+  garagem:['imperm','pav_res','portao','wallbox'],
+  arrumacao:['imperm','pav_cer','pint','porta','extr'],
+  outro:['pint','porta']
+};
+const SUG_CASA = ['canal','elec','elec_cert','proj','lic','cont','limp'];
+
+const PRESET = {
+  t2:[['Sala','sala',20],['Cozinha','cozinha',9],['Quarto principal','quarto',13],['Quarto','quarto',10],['Casa de banho','banho',5],['Corredor','corredor',5]],
+  t3:[['Sala','sala',24],['Cozinha','cozinha',11],['Quarto principal','quarto',14],['Quarto 2','quarto',11],['Quarto 3','quarto',9],['Casa de banho','banho',5],['Casa de banho suite','banho',6],['Corredor','corredor',7]],
+  gar:[['Garagem','garagem',18]]
+};
+const PRESET_LABEL = {t2:'Modelo T2', t3:'Modelo T3', gar:'+ Garagem'};
+
+const TIERS = {min:'Económico', mid:'Médio', max:'Premium'};
+
+/* ============ Estado e armazenamento ============ */
+let DB = load();
+let ui = {view:'home', pid:null, tab:'plan', tier:'mid', closed:{}};
+let sheetFn = null;
+
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if(d && Array.isArray(d.projetos)){
+      d.projetos.forEach(p => { p.divisoes = p.divisoes || []; p.itens = p.itens || {}; p.globais = p.globais || {}; });
+      return d;
+    }
+  }catch(e){}
+  return {projetos:[]};
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }
+  catch(e){ toast('Não foi possível guardar'); }
+}
+
+/* ============ Utilitários ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; };
+const eur = n => Math.round(n || 0).toLocaleString('pt-PT') + ' €';
+const m2 = n => (Math.round((n || 0) * 10) / 10).toLocaleString('pt-PT') + ' m²';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const preco = it => it.unit === 'm2'
+  ? `${it.min}–${it.max} €/m²`
+  : `${it.min.toLocaleString('pt-PT')}–${it.max.toLocaleString('pt-PT')} € /un`;
+
+const ICONS = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+function proj(id){ return DB.projetos.find(p => p.id === id); }
+function cur(){ return proj(ui.pid); }
+
+function qDef(it, p, d){
+  if(it.unit === 'un') return 1;
+  if(it.esc === 'div') return Math.round(d.area * it.fator * 10) / 10;
+  return it.base === 'cob' ? p.areaCob : p.areaTot;
+}
+function mapFor(p, dId){
+  if(dId === 'g') return p.globais;
+  p.itens[dId] = p.itens[dId] || {};
+  return p.itens[dId];
+}
+function subtotal(sel){
+  return Object.entries(sel).reduce((s, [k, q]) => s + (ITEM[k] ? q * ITEM[k][ui.tier] : 0), 0);
+}
+
+/* Cálculo completo do orçamento para um escalão */
+function calc(p, tier){
+  const porCat = {}, porDiv = {};
+  let sem = 0;
+  const add = (divId, itemId, qty) => {
+    const it = ITEM[itemId]; if(!it) return;
+    const c = qty * it[tier];
+    sem += c;
+    porCat[it.cat] = (porCat[it.cat] || 0) + c;
+    if(divId) porDiv[divId] = (porDiv[divId] || 0) + c;
+  };
+  p.divisoes.forEach(d => Object.entries(p.itens[d.id] || {}).forEach(([i, q]) => add(d.id, i, q)));
+  Object.entries(p.globais).forEach(([i, q]) => add(null, i, q));
+  const imp = sem * p.imprev / 100;
+  const base = sem + imp;
+  const iva = base * p.iva / 100;
+  return {sem, imp, base, iva, tot: base + iva, porCat, porDiv};
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add('hidden'), 2200);
+}
+
+/* ============ Vistas ============ */
+function vHome(){
+  const cards = DB.projetos.map(p => {
+    const c = calc(p, ui.tier);
+    return `<button class="pcard" data-a="open" data-id="${p.id}">
+      <div class="rowb"><div class="grow"><div class="eyebrow">Projeto</div><div class="pnome">${esc(p.nome)}</div></div>${ic('home')}</div>
+      <div class="kvs" style="margin-top:6px"><span>${m2(p.areaTot)}</span><span>${p.divisoes.length} divisões</span></div>
+      <div class="pval">${eur(c.tot)}</div>
+      <div class="mut">Total com IVA · ${TIERS[ui.tier]}</div>
+    </button>`;
+  }).join('');
+
+  const vazio = `<div class="glass vazio"><p>Ainda não há projetos.</p><button class="btn" data-a="novo">Criar o primeiro projeto</button></div>`;
+
+  return `<header class="top">
+      <div class="grow"><div class="eyebrow">Remodelação</div><h1>Os meus projetos</h1></div>
+      <button class="ibtn" data-a="novo" aria-label="Novo projeto">${ic('plus')}</button>
+    </header>
+    <main class="wrap">
+      ${DB.projetos.length ? cards : vazio}
+      <div class="glass">
+        <div class="mut">Os dados ficam neste dispositivo. Exporta um backup de vez em quando.</div>
+        <div class="row2" style="margin-top:10px">
+          <button class="btn ghost" data-a="export">Exportar backup</button>
+          <button class="btn ghost" data-a="import">Importar backup</button>
+        </div>
+      </div>
+      <div class="disc">Valores indicativos de mercado em Portugal, sem IVA, com mão de obra e materiais. Pede sempre 2 a 3 orçamentos antes de decidir.</div>
+    </main>`;
+}
+
+function vProj(p){
+  const c = calc(p, ui.tier);
+  const tabs = [['plan','home','Planta'], ['obra','tool','Obra'], ['res','chart','Resumo']];
+  const orc = p.orcamento > 0 ? orcamentoLinha(p, c) : '';
+  const corpo = ui.tab === 'plan' ? tPlan(p) : ui.tab === 'obra' ? tObra(p) : tRes(p);
+
+  return `<header class="top">
+      <button class="ibtn" data-a="home" aria-label="Voltar">${ic('back')}</button>
+      <div class="grow"><div class="eyebrow">Projeto</div><h1>${esc(p.nome)}</h1></div>
+      <button class="ibtn" data-a="edit-proj" aria-label="Definições do projeto">${ic('gear')}</button>
+    </header>
+    <main class="wrap">
+      <section class="glass hero">
+        <div class="mut">Total estimado com IVA · ${TIERS[ui.tier]}</div>
+        <div class="big">${eur(c.tot)}</div>
+        <div class="kvs"><span>${eur(c.sem)} sem IVA</span><span>${eur(p.areaTot ? c.sem / p.areaTot : 0)} por m² (sem IVA)</span></div>
+      </section>
+      <div class="seg">${Object.entries(TIERS).map(([k, l]) =>
+        `<button data-a="tier" data-tier="${k}" class="${ui.tier === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      ${orc}
+      ${corpo}
+    </main>
+    <nav class="tabbar">${tabs.map(([k, i, l]) =>
+      `<button data-a="tab" data-tab="${k}" class="${ui.tab === k ? 'on' : ''}">${ic(i)}${l}</button>`).join('')}</nav>`;
+}
+
+function orcamentoLinha(p, c){
+  const pc = Math.min(100, c.tot / p.orcamento * 100);
+  const diff = p.orcamento - c.tot;
+  return `<section class="glass">
+    <div class="rowb"><span>Orçamento disponível</span><b class="num">${eur(p.orcamento)}</b></div>
+    <div class="bar"><i style="width:${pc}%;${diff < 0 ? 'background:var(--rd)' : ''}"></i></div>
+    <div class="mut">${diff >= 0 ? 'Sobram ' + eur(diff) : 'Excede em ' + eur(-diff)}</div>
+  </section>`;
+}
+
+/* ---- Planta ---- */
+function tPlan(p){
+  const soma = p.divisoes.reduce((s, d) => s + d.area, 0);
+  const dif = p.areaTot - soma;
+  const estado = dif > 0.05 ? `Faltam ${m2(dif)} para a área total (${m2(p.areaTot)}).`
+    : dif < -0.05 ? `As divisões excedem a área total em ${m2(-dif)}.`
+    : `Áreas completas: ${m2(soma)}.`;
+
+  const dist = p.divisoes.length ? `<div class="dist">${p.divisoes.map(d => {
+    const pc = soma ? d.area / soma * 100 : 0;
+    return `<div style="width:${pc}%;background:${TIPOS[d.tipo].c}" title="${esc(d.nome)} · ${m2(d.area)}">${pc >= 9 ? esc(d.nome) : ''}</div>`;
+  }).join('')}</div>` : '';
+
+  const lista = p.divisoes.map(d => `<div class="dl">
+      <span class="dot" style="background:${TIPOS[d.tipo].c}"></span>
+      <div class="grow"><div style="font-weight:600">${esc(d.nome)}</div><div class="mut">${TIPOS[d.tipo].n}</div></div>
+      <div class="num">${m2(d.area)}</div>
+      <button class="ghost-i" data-a="edit-div" data-id="${d.id}" aria-label="Editar">${ic('edit')}</button>
+      <button class="ghost-i" data-a="del-div" data-id="${d.id}" aria-label="Apagar">${ic('trash')}</button>
+    </div>`).join('');
+
+  return `<div class="sec">Topologia da casa</div>
+    <section class="glass">
+      <div class="rowb"><span class="mut">Distribuição da área</span><span class="mut">${m2(soma)}</span></div>
+      ${dist || '<div class="mut" style="margin-top:8px">Sem divisões. Usa um modelo ou adiciona manualmente.</div>'}
+      <div class="mut">${estado}</div>
+      <div class="presets">
+        ${Object.keys(PRESET).map(k => `<button class="btn-s" data-a="preset" data-k="${k}">${PRESET_LABEL[k]}</button>`).join('')}
+        <button class="btn-s" data-a="add-div">+ Divisão</button>
+      </div>
+    </section>
+    <section class="glass" style="padding:6px 16px">${lista || '<div class="mut" style="padding:14px 0">Ainda sem divisões.</div>'}</section>`;
+}
+
+/* ---- Obra (orçamento por divisão e geral) ---- */
+function tObra(p){
+  const secs = p.divisoes.map(d => blocoDiv(p, d)).join('');
+  return `<div class="sec">Por divisão</div>
+    ${secs || '<div class="vazio">Adiciona divisões na Planta para ver a obra por divisão.</div>'}
+    <div class="sec">Obra geral da casa</div>
+    ${blocoDiv(p, null)}`;
+}
+
+function blocoDiv(p, d){
+  const geral = d === null;
+  const dId = geral ? 'g' : d.id;
+  const sel = geral ? p.globais : (p.itens[d.id] || {});
+  const cand = geral ? gerais() : aplicaveis(d.tipo);
+  const titulo = geral ? 'Obra geral da casa' : esc(d.nome);
+  const sub = geral ? esc('Telhado, canalizações, eletricidade, projeto') : `${TIPOS[d.tipo].n} · ${m2(d.area)}`;
+  const cor = geral ? '#22d3ee' : TIPOS[d.tipo].c;
+  const key = 'd:' + dId;
+
+  const linhas = cand.map(it => {
+    const on = sel[it.id] !== undefined;
+    const q = on ? sel[it.id] : qDef(it, p, d);
+    return `<div class="it${on ? ' on' : ''}">
+      <input type="checkbox" data-a="toggle" data-d="${dId}" data-i="${it.id}" ${on ? 'checked' : ''} aria-label="Incluir ${esc(it.nome)}">
+      <div class="grow"><div class="itn">${esc(it.nome)}</div><div class="mut sm">${preco(it)}</div></div>
+      <input class="qty" type="number" min="0" step="0.1" inputmode="decimal" value="${q}" data-q="${dId}" data-i="${it.id}" ${on ? '' : 'disabled'} aria-label="Quantidade">
+      <span class="unit">${it.unit === 'm2' ? 'm²' : 'un'}</span>
+      <div class="it-c">${on ? eur(q * it[ui.tier]) : '—'}</div>
+    </div>`;
+  }).join('');
+
+  return `<details class="glass blk" data-k="${key}"${ui.closed[key] ? '' : ' open'}>
+    <summary>
+      <span class="dot" style="background:${cor}"></span>
+      <span class="grow"><b>${titulo}</b><div class="mut sm">${sub}</div></span>
+      <span class="num">${eur(subtotal(sel))}</span>
+    </summary>
+    <div class="acts"><button class="btn-s" data-a="sugerir" data-d="${dId}">Sugerir itens</button></div>
+    ${linhas || '<div class="mut">Sem itens para este tipo.</div>'}
+  </details>`;
+}
+
+/* ---- Resumo ---- */
+function tRes(p){
+  const cs = {min: calc(p, 'min'), mid: calc(p, 'mid'), max: calc(p, 'max')};
+  const c = cs[ui.tier];
+  const linha = (l, f) => `<tr><td>${l}</td>${['min','mid','max'].map(k =>
+    `<td class="${k === ui.tier ? 'hl' : ''}">${f(cs[k])}</td>`).join('')}</tr>`;
+
+  const tabela = `<section class="glass tw"><table>
+      <tr><th></th>${Object.values(TIERS).map(l => `<th>${l}</th>`).join('')}</tr>
+      ${linha('Subtotal', x => eur(x.sem))}
+      ${linha('Imprevistos (' + p.imprev + '%)', x => eur(x.imp))}
+      ${linha('IVA (' + p.iva + '%)', x => eur(x.iva))}
+      ${linha('<b>Total</b>', x => '<b>' + eur(x.tot) + '</b>')}
+      ${linha('€ por m²', x => eur(p.areaTot ? x.sem / p.areaTot : 0))}
+    </table></section>`;
+
+  const cats = CATS.map(([k]) => [CATN[k], c.porCat[k] || 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  const max = cats.length ? cats[0][1] : 1;
+  const barras = cats.map(([l, v]) => `<div class="cbar">
+      <div class="rowb"><span>${l}</span><b class="num">${eur(v)}</b></div>
+      <div class="bar"><i style="width:${v / max * 100}%"></i></div>
+    </div>`).join('') || '<div class="mut">Sem valores. Adiciona itens na Obra.</div>';
+
+  const somaDivs = Object.values(c.porDiv).reduce((s, v) => s + v, 0);
+  const restoGeral = c.sem - somaDivs;
+  const porDiv = p.divisoes.map(d => {
+    const t = c.porDiv[d.id] || 0;
+    return `<div class="dl"><span class="dot" style="background:${TIPOS[d.tipo].c}"></span>
+      <div class="grow"><div style="font-weight:600">${esc(d.nome)}</div><div class="mut sm">${m2(d.area)} · ${d.area ? eur(t / d.area) : '—'}/m²</div></div>
+      <div class="num">${eur(t)}</div></div>`;
+  }).join('') + (restoGeral > 0.5 ? `<div class="dl"><span class="dot" style="background:#22d3ee"></span>
+      <div class="grow" style="font-weight:600">Obra geral da casa</div><div class="num">${eur(restoGeral)}</div></div>` : '');
+
+  return `<div class="sec">Comparação de escalões</div>${tabela}
+    <div class="sec">Custos por categoria · ${TIERS[ui.tier]}</div>
+    <section class="glass">${barras}</section>
+    <div class="sec">Por divisão · ${TIERS[ui.tier]}</div>
+    <section class="glass" style="padding:6px 16px">${porDiv || '<div class="mut" style="padding:14px 0">Sem divisões.</div>'}</section>
+    <div class="disc">Preços indicativos de mercado em Portugal (mão de obra e materiais, sem IVA, sem mobiliário solto). A taxa de IVA aplicável depende do tipo de obra e tem de ser confirmada com o empreiteiro ou um contabilista. Valores para planeamento, não para contratação.</div>`;
+}
+
+/* ============ Render ============ */
+function render(){
+  if(ui.view === 'proj' && !cur()) ui.view = 'home';
+  $('#app').innerHTML = ui.view === 'proj' ? vProj(cur()) : vHome();
+}
+
+/* ============ Folhas (formulários) ============ */
+function openSheet(titulo, corpo, fn, extra){
+  $('#sheet').innerHTML = `<h3>${titulo}</h3>${corpo}
+    <div class="sops"><button class="btn" data-a="save">Guardar</button>${extra || ''}<button class="btn ghost" data-a="close">Cancelar</button></div>`;
+  $('#sheetWrap').classList.remove('hidden');
+  sheetFn = fn;
+  const primeiro = $('#sheet input, #sheet select');
+  if(primeiro) setTimeout(() => primeiro.focus(), 50);
+}
+function closeSheet(){
+  $('#sheetWrap').classList.add('hidden');
+  sheetFn = null;
+}
+
+function sheetProj(id){
+  const p = id ? proj(id) : {nome:'', areaTot:'', areaCob:'', imprev:10, iva:23, orcamento:''};
+  const ivas = [[23,'23% (taxa normal)'], [6,'6% (reabilitação, em certos casos)'], [0,'0% (isento)']];
+  openSheet(id ? 'Definições do projeto' : 'Novo projeto', `
+    <label>Nome do projeto</label>
+    <input id="f-nome" value="${esc(p.nome)}" placeholder="Ex.: Remodelação casa de Sintra">
+    <label>Área habitável total (m²)</label>
+    <input id="f-area" type="number" inputmode="decimal" step="0.1" value="${p.areaTot || ''}">
+    <label>Área de cobertura / telhado (m²)</label>
+    <input id="f-cob" type="number" inputmode="decimal" step="0.1" value="${p.areaCob || ''}" placeholder="Igual à área total se vazio">
+    <div class="grid2">
+      <div><label>Imprevistos (%)</label><input id="f-imp" type="number" inputmode="decimal" step="1" value="${p.imprev}"></div>
+      <div><label>IVA</label><select id="f-iva">${ivas.map(([v, l]) => `<option value="${v}" ${p.iva == v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    </div>
+    <label>Orçamento disponível (€, opcional)</label>
+    <input id="f-orc" type="number" inputmode="decimal" step="100" value="${p.orcamento || ''}">`,
+    () => saveProj(id),
+    id ? `<button class="btn danger" data-a="del-proj">Apagar projeto</button>` : '');
+}
+
+function saveProj(id){
+  const nome = $('#f-nome').value.trim();
+  if(!nome) return toast('Indica um nome para o projeto');
+  const areaTot = num($('#f-area').value);
+  if(areaTot <= 0) return toast('Indica a área habitável');
+  const data = {
+    nome, areaTot,
+    areaCob: num($('#f-cob').value) || areaTot,
+    imprev: Math.max(0, num($('#f-imp').value)),
+    iva: num($('#f-iva').value),
+    orcamento: Math.max(0, num($('#f-orc').value))
+  };
+  if(id){
+    Object.assign(proj(id), data);
+  }else{
+    const p = {id: uid(), ...data, divisoes: [], itens: {}, globais: {}};
+    DB.projetos.push(p);
+    ui.view = 'proj'; ui.pid = p.id; ui.tab = 'plan';
+  }
+  return true;
+}
+
+function sheetDiv(id){
+  const p = cur();
+  const d = id ? p.divisoes.find(x => x.id === id) : {nome:'', tipo:'quarto', area:''};
+  const opts = Object.entries(TIPOS).map(([k, v]) => `<option value="${k}" ${d.tipo === k ? 'selected' : ''}>${v.n}</option>`).join('');
+  openSheet(id ? 'Editar divisão' : 'Nova divisão', `
+    <label>Nome</label>
+    <input id="f-nome" value="${esc(d.nome)}" placeholder="Ex.: Quarto da Marta">
+    <label>Tipo</label>
+    <select id="f-tipo">${opts}</select>
+    <label>Área (m²)</label>
+    <input id="f-area" type="number" inputmode="decimal" step="0.1" value="${d.area || ''}">`,
+    () => saveDiv(id));
+}
+
+function saveDiv(id){
+  const p = cur();
+  const area = num($('#f-area').value);
+  if(area <= 0) return toast('Indica a área da divisão');
+  const tipo = $('#f-tipo').value;
+  const nome = $('#f-nome').value.trim() || TIPOS[tipo].n;
+  if(id){
+    const d = p.divisoes.find(x => x.id === id);
+    Object.assign(d, {nome, tipo, area});
+    // remove itens que já não se aplicam ao novo tipo
+    const ok = new Set(aplicaveis(tipo).map(i => i.id));
+    Object.keys(p.itens[id] || {}).forEach(k => { if(!ok.has(k)) delete p.itens[id][k]; });
+  }else{
+    p.divisoes.push({id: uid(), nome, tipo, area});
+  }
+  return true;
+}
+
+/* ============ Ações ============ */
+function applyPreset(k){
+  const p = cur();
+  PRESET[k].forEach(([n, t, a]) => p.divisoes.push({id: uid(), nome: n, tipo: t, area: a}));
+  toast(k === 'gar' ? 'Garagem adicionada' : 'Divisões adicionadas');
+}
+
+function setItem(p, dId, iId, on){
+  const map = mapFor(p, dId);
+  if(on){
+    const d = dId === 'g' ? null : p.divisoes.find(x => x.id === dId);
+    map[iId] = qDef(ITEM[iId], p, d);
+  }else{
+    delete map[iId];
+  }
+}
+
+function sugerir(p, dId){
+  if(dId === 'g'){
+    SUG_CASA.forEach(i => { if(p.globais[i] === undefined) p.globais[i] = qDef(ITEM[i], p, null); });
+    return;
+  }
+  const d = p.divisoes.find(x => x.id === dId); if(!d) return;
+  const map = mapFor(p, dId);
+  const ok = new Set(aplicaveis(d.tipo).map(i => i.id));
+  (SUG[d.tipo] || []).forEach(i => { if(ok.has(i) && map[i] === undefined) map[i] = qDef(ITEM[i], p, d); });
+}
+
+function act(a, t){
+  const p = cur();
+  switch(a){
+    case 'novo': sheetProj(null); break;
+    case 'open': ui.view = 'proj'; ui.pid = t.dataset.id; ui.tab = 'plan'; break;
+    case 'home': ui.view = 'home'; break;
+    case 'tab': ui.tab = t.dataset.tab; break;
+    case 'tier': ui.tier = t.dataset.tier; break;
+    case 'edit-proj': sheetProj(ui.pid); break;
+    case 'del-proj':
+      if(confirm('Apagar este projeto e todos os seus dados?')){
+        DB.projetos = DB.projetos.filter(x => x.id !== ui.pid);
+        ui.view = 'home'; closeSheet();
+      }
+      break;
+    case 'add-div': sheetDiv(null); break;
+    case 'edit-div': sheetDiv(t.dataset.id); break;
+    case 'del-div':
+      if(confirm('Apagar esta divisão e os seus itens de obra?')){
+        p.divisoes = p.divisoes.filter(x => x.id !== t.dataset.id);
+        delete p.itens[t.dataset.id];
+      }
+      break;
+    case 'preset': applyPreset(t.dataset.k); break;
+    case 'sugerir': sugerir(p, t.dataset.d); break;
+    case 'save':
+      if(sheetFn && sheetFn() !== false) closeSheet();
+      break;
+    case 'close': closeSheet(); break;
+    case 'export': exportar(); break;
+    case 'import': $('#f-imp-file').click(); break;
+  }
+  save();
+  render();
+}
+
+function exportar(){
+  const blob = new Blob([JSON.stringify(DB, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'remodelacao-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function importar(inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if(!d || !Array.isArray(d.projetos)) throw new Error('formato');
+      if(!confirm('Substituir os dados atuais pelo backup?')) return;
+      DB = d;
+      DB.projetos.forEach(p => { p.divisoes = p.divisoes || []; p.itens = p.itens || {}; p.globais = p.globais || {}; });
+      save(); ui.view = 'home'; render();
+      toast('Backup importado');
+    }catch(e){ toast('Ficheiro inválido'); }
+  };
+  r.readAsText(f);
+  inp.value = '';
+}
+
+/* ============ Eventos ============ */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]');
+  if(!t || t.tagName === 'INPUT') return; // checkboxes tratadas em 'change'
+  if(t.id === 'sheetWrap') return;
+  act(t.dataset.a, t);
+});
+
+document.addEventListener('click', e => {
+  if(e.target.id === 'sheetWrap') closeSheet();
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(t.id === 'f-imp-file'){ importar(t); return; }
+  const p = cur();
+  if(!p) return;
+  if(t.dataset.a === 'toggle'){
+    setItem(p, t.dataset.d, t.dataset.i, t.checked);
+  }else if(t.dataset.q !== undefined){
+    mapFor(p, t.dataset.q)[t.dataset.i] = Math.max(0, num(t.value));
+  }else{
+    return;
+  }
+  save(); render();
+});
+
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if(d.tagName === 'DETAILS' && d.dataset.k) ui.closed[d.dataset.k] = !d.open;
+}, true);
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
+
+render();
+</script>
+</body>
+</html>
