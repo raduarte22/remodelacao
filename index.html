@@ -49,6 +49,20 @@ body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.4 -apple-system,syst
 .dist div{display:flex;align-items:center;justify-content:center;font-size:11px;color:#06111f;font-weight:700;overflow:hidden;white-space:nowrap;min-width:0}
 .dl{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .dl:last-child{border-bottom:0}
+details.dd{padding:0 16px}
+details.dd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+details.dd summary::-webkit-details-marker{display:none}
+details.dd[open] summary{border-bottom-color:transparent}
+details.dd summary::after{content:"▸";color:var(--mut);font-size:12px;margin-left:2px;transition:transform .15s}
+details.dd[open] summary::after{transform:rotate(90deg)}
+.ln{display:flex;align-items:center;gap:12px;padding:9px 0 9px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.ln:last-child{border-bottom:0}
+.ln .onde{font-size:12px;color:var(--cy)}
+details.cat summary{list-style:none;cursor:pointer;padding:0 0 4px}
+details.cat summary::-webkit-details-marker{display:none}
+details.cat summary::after{content:"▸";color:var(--mut);font-size:12px;float:right;margin-left:8px}
+details.cat[open] summary::after{content:"▾"}
+.cat-in{padding:6px 0 2px}
 .presets{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
 details.blk{padding:0 14px}
 details.blk summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 0}
@@ -418,6 +432,36 @@ function blocoDiv(p, d){
 }
 
 /* ---- Resumo ---- */
+/* Linhas de itens de uma divisão (dId) ou da obra geral ('g') no escalão atual */
+function linhasItens(p, dId){
+  const mapa = dId === 'g' ? p.globais : (p.itens[dId] || {});
+  return Object.entries(mapa).map(([k, q]) => {
+    const it = ITEM[k]; if(!it) return '';
+    const un = it.unit === 'm2' ? 'm²' : 'un';
+    const pu = it[ui.tier];
+    return `<div class="ln">
+      <div class="grow"><div class="itn">${esc(it.nome)}</div>
+        <div class="mut sm">${q.toLocaleString('pt-PT')} ${un} × ${pu.toLocaleString('pt-PT')} € ${it.unit === 'm2' ? '/m²' : '/un'}</div></div>
+      <div class="num">${eur(q * pu)}</div></div>`;
+  }).join('');
+}
+
+/* Onde se aplica uma categoria: cada item com essa categoria, em que divisão e quanto custa */
+function ondeCategoria(p, catKey){
+  const rows = [];
+  p.divisoes.forEach(d => Object.entries(p.itens[d.id] || {}).forEach(([k, q]) => {
+    const it = ITEM[k]; if(it && it.cat === catKey) rows.push({onde: d.nome, it, q, v: q * it[ui.tier]});
+  }));
+  Object.entries(p.globais).forEach(([k, q]) => {
+    const it = ITEM[k]; if(it && it.cat === catKey) rows.push({onde: 'Obra geral da casa', it, q, v: q * it[ui.tier]});
+  });
+  return rows.sort((a, b) => b.v - a.v).map(r => `<div class="ln">
+      <div class="grow"><div class="itn">${esc(r.it.nome)}</div>
+        <div class="onde">${esc(r.onde)}</div>
+        <div class="mut sm">${r.q.toLocaleString('pt-PT')} ${r.it.unit === 'm2' ? 'm²' : 'un'} × ${r.it[ui.tier].toLocaleString('pt-PT')} € ${r.it.unit === 'm2' ? '/m²' : '/un'}</div></div>
+      <div class="num">${eur(r.v)}</div></div>`).join('');
+}
+
 function tRes(p){
   const cs = {min: calc(p, 'min'), mid: calc(p, 'mid'), max: calc(p, 'max')};
   const c = cs[ui.tier];
@@ -435,25 +479,37 @@ function tRes(p){
 
   const cats = CATS.map(([k]) => [CATN[k], c.porCat[k] || 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   const max = cats.length ? cats[0][1] : 1;
-  const barras = cats.map(([l, v]) => `<div class="cbar">
-      <div class="rowb"><span>${l}</span><b class="num">${eur(v)}</b></div>
-      <div class="bar"><i style="width:${v / max * 100}%"></i></div>
-    </div>`).join('') || '<div class="mut">Sem valores. Adiciona itens na Obra.</div>';
+  const barras = cats.map(([l, v]) => {
+    const key = CATS.find(([, n]) => n === l)[0];
+    return `<details class="cat cbar" data-k="c:${key}"${ui.closed['c:' + key] === false ? ' open' : ''}>
+      <summary><div class="rowb"><span>${l}</span><b class="num">${eur(v)}</b></div>
+        <div class="bar"><i style="width:${v / max * 100}%"></i></div></summary>
+      <div class="cat-in">${ondeCategoria(p, key)}</div>
+    </details>`;
+  }).join('') || '<div class="mut">Sem valores. Adiciona itens na Obra.</div>';
 
   const somaDivs = Object.values(c.porDiv).reduce((s, v) => s + v, 0);
   const restoGeral = c.sem - somaDivs;
+  const linhaDiv = (titulo, sub, cor, t, corpo) => `<details class="dd" data-k="d:${corpo.id}"${ui.closed['d:' + corpo.id] === false ? ' open' : ''}>
+      <summary><span class="dot" style="background:${cor}"></span>
+        <div class="grow"><div style="font-weight:600">${titulo}</div><div class="mut sm">${sub}</div></div>
+        <div class="num">${eur(t)}</div></summary>
+      ${corpo.html}
+    </details>`;
   const porDiv = p.divisoes.map(d => {
     const t = c.porDiv[d.id] || 0;
-    return `<div class="dl"><span class="dot" style="background:${TIPOS[d.tipo].c}"></span>
-      <div class="grow"><div style="font-weight:600">${esc(d.nome)}</div><div class="mut sm">${m2(d.area)} · ${d.area ? eur(t / d.area) : '—'}/m²</div></div>
-      <div class="num">${eur(t)}</div></div>`;
-  }).join('') + (restoGeral > 0.5 ? `<div class="dl"><span class="dot" style="background:#22d3ee"></span>
-      <div class="grow" style="font-weight:600">Obra geral da casa</div><div class="num">${eur(restoGeral)}</div></div>` : '');
+    const sub = `${m2(d.area)} · ${d.area ? eur(t / d.area) : '—'}/m² · ${TIPOS[d.tipo].n}`;
+    return linhaDiv(esc(d.nome), sub, TIPOS[d.tipo].c, t, {id: d.id, html: linhasItens(p, d.id)});
+  }).join('') + (restoGeral > 0.5
+    ? linhaDiv('Obra geral da casa', 'Canalizações, eletricidade, telhado, projeto…', '#22d3ee', restoGeral, {id: 'g', html: linhasItens(p, 'g')})
+    : '');
 
   return `<div class="sec">Comparação de escalões</div>${tabela}
     <div class="sec">Custos por categoria · ${TIERS[ui.tier]}</div>
+    <div class="mut" style="margin:0 4px 8px">Toca numa categoria para ver onde se aplica (divisão e quantidade).</div>
     <section class="glass">${barras}</section>
     <div class="sec">Por divisão · ${TIERS[ui.tier]}</div>
+    <div class="mut" style="margin:0 4px 8px">Toca numa divisão para ver os itens que lhe pertencem. A soma das divisões mais a obra geral dá o subtotal.</div>
     <section class="glass" style="padding:6px 16px">${porDiv || '<div class="mut" style="padding:14px 0">Sem divisões.</div>'}</section>
     <div class="disc">Preços indicativos de mercado em Portugal (mão de obra e materiais, sem IVA, sem mobiliário solto). A taxa de IVA aplicável depende do tipo de obra e tem de ser confirmada com o empreiteiro ou um contabilista. Valores para planeamento, não para contratação.</div>`;
 }
